@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizForge AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel">
+        <nav class="topbar" aria-label="Quiz controls">
+          <div class="brand">
+            <span class="brand-mark">QZ</span>
+            <div>
+              <strong>QuizForge AI</strong>
+              <span>Smart quiz generator</span>
+            </div>
+          </div>
+          <div class="mode-actions">
+            <button class="icon-button" id="soundToggle" type="button" aria-label="Toggle sound">SFX</button>
+            <button class="icon-button" id="voiceToggle" type="button" aria-label="Toggle voice reading">VO</button>
+            <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark or light mode">DIM</button>
+          </div>
+        </nav>
+
+        <div class="hero-grid">
+          <section class="setup-panel" aria-labelledby="setupTitle">
+            <p class="eyebrow">Learn faster. Play smarter. Remember longer.</p>
+            <h1 id="setupTitle">Pick a topic and turn learning into a quiz game.</h1>
+            <p class="hero-copy">
+              Pick a topic, set the level, and jump into colorful questions with instant explanations,
+              streaks, timers, voice reading, and future-focused prompts that keep learners curious.
+            </p>
+
+            <div class="interest-grid" aria-label="Quiz strengths">
+              <span>Exam ready</span>
+              <span>Future ideas</span>
+              <span>Fast rounds</span>
+              <span>Smart feedback</span>
+            </div>
+
+            <div class="quiz-preview" aria-label="Quiz preview">
+              <span>GK</span>
+              <span>Science</span>
+              <span>Movies</span>
+              <span>Space</span>
+              <span>AI</span>
+            </div>
+
+            <div class="control-grid">
+              <label>
+                Category
+                <select id="categorySelect"></select>
+              </label>
+              <label>
+                Difficulty
+                <select id="difficultySelect">
+                  <option value="Mixed">Mixed</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </label>
+              <label>
+                Question Type
+                <select id="typeSelect">
+                  <option value="Mixed">Mixed</option>
+                  <option value="MCQ">Multiple Choice</option>
+                  <option value="True/False">True/False</option>
+                  <option value="Fill Blank">Fill in the blanks</option>
+                  <option value="Guess">Guess image/person</option>
+                  <option value="Rapid">Rapid-fire</option>
+                </select>
+              </label>
+              <label>
+                Mode
+                <select id="modeSelect">
+                  <option value="Classic">Classic</option>
+                  <option value="Daily">Daily quiz</option>
+                  <option value="Multiplayer">Multiplayer</option>
+                  <option value="Rapid">Rapid-fire</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button class="primary-button" id="startButton" type="button">Start Quiz</button>
+              <button class="secondary-button" id="randomButton" type="button">Surprise Me</button>
+            </div>
+          </section>
+
+          <aside class="stats-strip" aria-label="Quiz summary">
+            <div class="spotlight-card">
+              <span>Live vibe</span>
+              <strong id="challengeLine">Brain warm-up mode</strong>
+              <small>Choose any path and the quiz adapts.</small>
+            </div>
+            <div>
+              <span id="dailyBadge">Daily</span>
+              <strong>Fresh challenge</strong>
+              <small id="dailyTopic">Future Technology</small>
+            </div>
+            <div>
+              <span>Categories</span>
+              <strong>13</strong>
+              <small>From GK to AI & Robots</small>
+            </div>
+            <div>
+              <span>Types</span>
+              <strong>5</strong>
+              <small>MCQ, blanks, rapid and more</small>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="quiz-board" aria-live="polite">
+        <div class="quiz-main">
+          <div class="progress-row">
+            <div>
+              <span id="questionMeta">Ready</span>
+              <strong id="questionCounter">0 / 0</strong>
+            </div>
+            <div class="timer" id="timer" aria-label="Countdown timer">30</div>
+          </div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+
+          <article class="question-card">
+            <div class="question-head">
+              <div class="question-type" id="questionType">Multiple Choice</div>
+              <div class="energy-pill" id="energyPill">Focus boost</div>
+            </div>
+            <div class="visual-clue" id="visualClue" hidden></div>
+            <h2 id="questionText">Set your preferences and start the quiz.</h2>
+            <div class="options-grid" id="optionsGrid"></div>
+            <div class="feedback" id="feedback" hidden></div>
+          </article>
+
+          <div class="button-row board-actions">
+            <button class="secondary-button" id="nextButton" type="button" disabled>Next</button>
+            <button class="secondary-button" id="explainButton" type="button" disabled>Read Explanation</button>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <section class="score-card">
+            <span>Scoreboard</span>
+            <strong id="scoreValue">0</strong>
+            <small id="streakValue">Streak: 0</small>
+            <div class="power-track" aria-label="Streak power"><i id="powerBar"></i></div>
+          </section>
+          <section>
+            <h3>Leaderboard</h3>
+            <ol class="leaderboard" id="leaderboard"></ol>
+          </section>
+          <section>
+            <h3>Analytics</h3>
+            <div class="analytics">
+              <div><span>Accuracy</span><strong id="accuracyValue">0%</strong></div>
+              <div><span>Answered</span><strong id="answeredValue">0</strong></div>
+              <div><span>Progress</span><strong id="progressValue">0%</strong></div>
+            </div>
+          </section>
+          <section>
+            <h3>Progress Tracking</h3>
+            <div class="mini-bars" id="categoryProgress"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
